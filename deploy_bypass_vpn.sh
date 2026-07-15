@@ -130,10 +130,6 @@ wg-quick up wg0 2>/dev/null || wg-quick down wg0 && wg-quick up wg0
 
 echo "[4/6] WireGuard started"
 
-# 5. Kill old mitmproxy if running
-pkill -f mitmproxy 2>/dev/null
-sleep 1
-
 # Start MITM proxy in background
 nohup mitmproxy --mode transparent --ssl-insecure -s /opt/moonton_bypass.py --listen-port 8080 > /var/log/mitmproxy.log 2>&1 &
 
